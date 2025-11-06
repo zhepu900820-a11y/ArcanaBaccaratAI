@@ -1,0 +1,12 @@
+body{background:#0e0f12;color:#e9e9ea}
+.card{background:#17181d;border:1px solid #2a2c33}
+.card-header{background:#1f2128;border-bottom:1px solid #2a2c33}
+.navbar{border-bottom:1px solid #2a2c33}
+.pill{display:inline-block;padding:.32rem .72rem;border-radius:999px;background:#20222a;border:1px solid #343744;margin:.22rem;min-width:2.2rem;text-align:center}
+.stat-num{font-weight:700}
+.btn{letter-spacing:.5px}
+#advice{color:#6ad0ff}
+#stake{color:#ffd36a}
+a.link-warning{color:#ffd36a;text-decoration:none}
+a.link-warning:hover{text-decoration:underline}
+footer{opacity:.85}

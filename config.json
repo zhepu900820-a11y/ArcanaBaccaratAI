@@ -1,0 +1,17 @@
+{
+  "commission": { "banker": 0.95, "player": 1.0, "tie": 8.0 },
+  "ai": {
+    "recent_N": 20,
+    "confidence_threshold": 0.62,
+    "streak_weight": 0.22,
+    "zigzag_weight": 0.18,
+    "base_weight": 0.60
+  },
+  "risk": {
+    "daily_stop_loss": -40,
+    "daily_take_profit": 60,
+    "max_lose_streak": 3,
+    "unit_max": 6
+  },
+  "strategies": ["flat", "1324", "212", "paroli", "martingale", "kelly-lite"]
+}

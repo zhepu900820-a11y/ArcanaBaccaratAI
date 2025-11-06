@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="mb-3">📝 註冊帳號</h4>
+        {% if error %}<div class="alert alert-danger py-2">{{ error }}</div>{% endif %}
+        <form method="post" action="/register">
+          <div class="mb-3">
+            <label class="form-label">帳號</label>
+            <input name="username" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">密碼</label>
+            <input name="password" type="password" class="form-control" required>
+          </div>
+          <button class="btn btn-warning">建立帳號</button>
+          <a href="/login" class="btn btn-outline-light ms-2">返回登入</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

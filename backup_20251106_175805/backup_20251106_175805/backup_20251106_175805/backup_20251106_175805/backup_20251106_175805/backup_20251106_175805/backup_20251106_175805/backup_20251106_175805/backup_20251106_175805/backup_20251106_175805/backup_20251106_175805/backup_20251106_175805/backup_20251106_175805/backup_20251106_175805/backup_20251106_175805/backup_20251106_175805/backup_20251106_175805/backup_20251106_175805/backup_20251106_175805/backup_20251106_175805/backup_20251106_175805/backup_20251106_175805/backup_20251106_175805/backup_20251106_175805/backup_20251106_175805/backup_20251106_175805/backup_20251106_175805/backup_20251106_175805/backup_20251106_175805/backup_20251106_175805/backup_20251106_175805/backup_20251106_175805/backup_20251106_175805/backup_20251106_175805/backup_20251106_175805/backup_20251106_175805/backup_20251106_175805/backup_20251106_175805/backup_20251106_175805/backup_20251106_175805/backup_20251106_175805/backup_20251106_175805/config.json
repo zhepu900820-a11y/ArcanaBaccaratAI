@@ -1,0 +1,10 @@
+{
+  "commission": { "banker": 0.95, "player": 1.0, "tie": 8.0 },
+  "ai": {
+    "recent_N": 12,
+    "confidence_threshold": 0.6,
+    "streak_weight": 0.25,
+    "zigzag_weight": 0.20,
+    "base_weight": 0.55
+  }
+}

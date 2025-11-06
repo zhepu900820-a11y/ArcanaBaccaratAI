@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">💳 訂閱方案</h4>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        <h5 class="text-warning">月方案</h5>
+        <div class="display-6 fw-bold">NT$ 999</div>
+        <div class="text-muted small my-2">1 個月 VIP</div>
+        <button class="btn btn-warning w-100" onclick="mockPay('monthly')">立即訂閱</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        <h5 class="text-warning">季方案</h5>
+        <div class="display-6 fw-bold">NT$ 2,499</div>
+        <div class="text-muted small my-2">3 個月 VIP</div>
+        <button class="btn btn-warning w-100" onclick="mockPay('quarterly')">立即訂閱</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        <h5 class="text-warning">年方案</h5>
+        <div class="display-6 fw-bold">NT$ 8,999</div>
+        <div class="text-muted small my-2">12 個月 VIP</div>
+        <button class="btn btn-warning w-100" onclick="mockPay('yearly')">立即訂閱</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function mockPay(plan){
+  try{
+    const r = await fetch('/api/mock_checkout', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({plan})
+    });
+    const j = await r.json();
+    if(!j.ok){ alert(j.msg||'訂閱失敗'); return; }
+    alert(`訂閱成功！目前等級：${j.level}，到期日：${j.expire}`);
+    location.href='/profile';
+  }catch(e){ alert('連線失敗'); }
+}
+</script>
+{% endblock %}
